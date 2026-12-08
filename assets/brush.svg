@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 28" preserveAspectRatio="none">
+  <!-- Sapuan kuas merah (fude) -->
+  <filter id="r" x="-2%" y="-30%" width="104%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .55" numOctaves="2" seed="11"/>
+    <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path filter="url(#r)" fill="#c0242e" d="M8 17C44 9 124 6 212 8c78 2 136-1 182 3-12 6-62 9-142 9-82 0-170 4-244-3z"/>
+</svg>

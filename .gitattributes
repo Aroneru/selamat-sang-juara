@@ -1,0 +1,4 @@
+# Simpan semua teks dengan akhir baris LF (Windows, macOS, dan Linux sama)
+* text=auto eol=lf
+*.jpg binary
+*.png binary

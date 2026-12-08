@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Selamat, Sang Juara! · おめでとう</title>
+  <meta name="description" content="Ucapan selamat untuk rekan kami, peraih poin terbanyak. Sedikit demi sedikit, lama-lama menjadi bukit. 塵も積もれば山となる.">
+  <meta name="theme-color" content="#f5efe3">
+
+  <!-- Pratinjau tautan saat dibagikan (WhatsApp, Telegram, Slack, dll.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Selamat, Sang Juara Poin Terbanyak! · おめでとう">
+  <meta property="og:description" content="Sedikit demi sedikit, lama-lama menjadi bukit. Buka untuk melihat ucapan dari tim.">
+  <!-- Alamat lengkap wajib untuk pratinjau. Ganti jika domain berubah. -->
+  <meta property="og:image" content="https://selamat-siapapunitu.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..500&family=Shippori+Mincho+B1:wght@500;700;800&family=Yuji+Syuku&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Intro hanya tampil jika JavaScript aktif. Jika app.js gagal dimuat, halaman tetap terbuka. */
+    document.documentElement.classList.add('js', 'gate-active');
+    setTimeout(function () {
+      if (!window.__selamatReady) document.documentElement.classList.remove('js', 'gate-active');
+    }, 6000);
+  </script>
+  <script src="js/config.js" defer></script>
+  <script src="js/gacha.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Motif SVG yang dipakai ulang -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Awan mega mendung (batik Cirebon): gradasi nila dari luar ke dalam -->
+      <path id="mm-path" d="M30 94C12 94 4 76 20 66 14 46 40 34 58 46 62 22 100 10 120 32 132 14 170 18 172 44 194 38 216 56 202 76 222 84 214 106 192 100 166 94 140 104 116 96 92 104 58 102 30 94Z"/>
+      <clipPath id="mm-clip"><use href="#mm-path"/></clipPath>
+      <symbol id="mm-cloud" viewBox="-8 2 242 112">
+        <use href="#mm-path" fill="none" stroke="#1b2d4f" stroke-width="7" stroke-linejoin="round"/>
+        <g clip-path="url(#mm-clip)">
+          <use href="#mm-path" fill="#eef3f9"/>
+          <use href="#mm-path" fill="none" stroke="#b9cbe3" stroke-width="56" stroke-linejoin="round"/>
+          <use href="#mm-path" fill="none" stroke="#89a5cc" stroke-width="44" stroke-linejoin="round"/>
+          <use href="#mm-path" fill="none" stroke="#5b7db0" stroke-width="32" stroke-linejoin="round"/>
+          <use href="#mm-path" fill="none" stroke="#36598b" stroke-width="20" stroke-linejoin="round"/>
+          <use href="#mm-path" fill="none" stroke="#1b2d4f" stroke-width="8" stroke-linejoin="round"/>
+        </g>
+      </symbol>
+      <!-- Tekstur tinta untuk stempel hanko -->
+      <filter id="ink-stamp" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.3" result="mask"/>
+        <feComposite in="rough" in2="mask" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ============ INTRO: pintu shoji ============ -->
+  <div class="gate" id="gate">
+    <div class="gate__door gate__door--left" aria-hidden="true"><span class="gate__handle"></span></div>
+    <div class="gate__door gate__door--right" aria-hidden="true"><span class="gate__handle"></span></div>
+    <div class="gate__notice" role="group" aria-labelledby="gate-title">
+      <p class="gate__kicker" lang="ja">嬉しいお知らせ</p>
+      <p class="gate__title" id="gate-title">Ada kabar gembira!</p>
+      <button class="gate__seal" id="gate-open" type="button">
+        <span class="gate__seal-kanji" lang="ja" aria-hidden="true">開</span>
+        <span class="gate__seal-label">Buka</span>
+      </button>
+      <p class="gate__hint">Ketuk segel untuk membuka</p>
+    </div>
+  </div>
+
+  <!-- Kelopak sakura & melati, kertas konfeti (kamifubuki) -->
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <div class="page" id="page">
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="awal">
+      <div class="hero__bar">
+        <p class="hero__brand">
+          <span class="seal-sm" lang="ja" aria-hidden="true">祝</span>
+          <span data-bind="labelAtas">Apresiasi Tim</span>
+        </p>
+        <p class="hero__period">
+          <span data-bind="periode">Periode 2026</span>
+          <span class="hero__reiwa" lang="ja" data-bind="reiwa">令和八年</span>
+        </p>
+      </div>
+
+      <p class="hero__vertical hero__vertical--start reveal" lang="ja" aria-hidden="true" style="--i:3">おめでとうございます</p>
+      <p class="hero__vertical hero__vertical--end reveal" lang="ja" aria-hidden="true" style="--i:4">最多得点賞</p>
+
+      <div class="hero__copy">
+        <p class="hero__jp reveal" lang="ja" aria-hidden="true" style="--i:0">おめでとうございます</p>
+        <p class="hero__eyebrow reveal" style="--i:0">Selamat kepada</p>
+        <h1 class="hero__name reveal" id="hero-name" tabindex="-1" style="--i:1" data-bind="nama">Nama Rekan</h1>
+        <span class="hero__brush" aria-hidden="true"></span>
+        <p class="hero__title reveal" style="--i:2">
+          <span data-bind="gelar">Peraih Poin Terbanyak</span>
+          <span class="hero__badge" lang="ja">第一位</span>
+          <span class="sr-only">dengan total <span data-bind="poinText">1.250</span> poin</span>
+        </p>
+      </div>
+
+      <div class="horizon" aria-hidden="true">
+        <div class="sun" id="sun" title="Ketuk untuk konfeti">
+          <div class="sun__face">
+            <span class="sun__value" id="sun-value">0</span>
+            <span class="sun__unit">poin</span>
+          </div>
+        </div>
+        <svg class="cloud cloud--a"><use href="#mm-cloud"/></svg>
+        <svg class="cloud cloud--b"><use href="#mm-cloud"/></svg>
+        <svg class="sea" id="sea"></svg>
+      </div>
+
+      <a class="hero__scroll" href="#pepatah" aria-label="Gulir ke bawah">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </header>
+
+    <main>
+
+      <!-- ============ PEPATAH ============ -->
+      <section class="proverb" id="pepatah" aria-labelledby="pepatah-title">
+        <div class="proverb__inner">
+          <div class="proverb__words sr">
+            <p class="proverb__jp" lang="ja">塵も積もれば山となる</p>
+            <p class="label"><span>Pepatah</span><span lang="ja">ことわざ</span></p>
+            <h2 class="proverb__id" id="pepatah-title">Sedikit demi sedikit, lama-lama menjadi bukit.</h2>
+            <p class="proverb__romaji"><i>chiri mo tsumoreba yama to naru</i> · debu yang terus ditumpuk menjadi gunung</p>
+            <p class="proverb__body">
+              Dua bahasa, satu makna. Poin-poinmu bukan hasil semalam. Semuanya dibangun dari kerja kecil
+              yang konsisten, hari demi hari, sampai akhirnya menjulang seperti gunung.
+            </p>
+          </div>
+          <figure class="proverb__art" data-observe>
+            <svg class="mountain" id="mountain" viewBox="0 0 560 340" role="img" aria-label="Gunung yang tersusun dari ratusan titik, seperti poin yang dikumpulkan satu per satu"></svg>
+            <figcaption class="proverb__caption"><strong data-bind="poinText">1.250</strong> poin, dikumpulkan satu demi satu</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ PIAGAM ============ -->
+      <section class="award" id="piagam" aria-labelledby="piagam-title">
+        <article class="cert" data-observe>
+          <div class="cert__paper">
+            <p class="cert__jp" lang="ja" aria-hidden="true">賞状</p>
+            <h2 class="cert__title" id="piagam-title">Piagam Penghargaan</h2>
+            <div class="cert__divider" aria-hidden="true"><span></span></div>
+            <p class="cert__lead">Dengan penuh rasa bangga, piagam ini diberikan kepada</p>
+            <img class="cert__photo" id="cert-photo" alt="" width="120" height="120" hidden>
+            <p class="cert__name" data-bind="nama">Nama Rekan</p>
+            <p class="cert__as">sebagai <strong data-bind="gelar">Peraih Poin Terbanyak</strong></p>
+            <p class="cert__score">
+              <span><b data-bind="poinText">1.250</b> poin</span>
+              <span class="cert__dot" aria-hidden="true"></span>
+              <span data-bind="periode">Periode 2026</span>
+            </p>
+            <p class="cert__message" data-bind="pesan">Terima kasih atas dedikasi, konsistensi, dan semangat yang tak pernah padam.</p>
+            <p class="cert__message-jp" lang="ja">これからもよろしくお願いします。</p>
+            <div class="cert__foot">
+              <p class="cert__date" data-bind="tempatTanggal">7 Desember 2026</p>
+              <div class="cert__sign">
+                <p class="cert__regards">Hormat kami,</p>
+                <p class="cert__signer" data-bind="dari">Seluruh Tim</p>
+                <svg class="hanko" viewBox="0 0 100 100" aria-hidden="true">
+                  <g filter="url(#ink-stamp)" fill="#c0242e">
+                    <rect x="7" y="7" width="86" height="86" rx="12" fill="none" stroke="#c0242e" stroke-width="7"/>
+                    <text x="50" y="70" text-anchor="middle" font-size="58" lang="ja" font-family="'Yuji Syuku', 'Shippori Mincho B1', serif">祝</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ DOA & HARAPAN (ema) ============ -->
+      <section class="wishes" id="harapan" aria-labelledby="harapan-title">
+        <header class="section-head sr">
+          <p class="label"><span>Doa &amp; Harapan</span><span lang="ja">願い</span></p>
+          <h2 class="section-title" id="harapan-title">Kami gantungkan harapan terbaik untukmu</h2>
+          <p class="section-sub">
+            Di kuil-kuil Jepang, orang menuliskan doa di papan kayu kecil bernama
+            <em>ema</em> (<span lang="ja">絵馬</span>). Setiap papan ini membawa satu harapan dari kami.
+          </p>
+        </header>
+        <ul class="ema-list" id="ema-list"></ul>
+        <template id="ema-template">
+          <li class="ema" data-observe>
+            <div class="ema__body">
+              <span class="ema__cord" aria-hidden="true"></span>
+              <div class="ema__board">
+                <span class="ema__hole" aria-hidden="true"></span>
+                <p class="ema__jp" lang="ja"></p>
+                <p class="ema__romaji"></p>
+                <p class="ema__text"></p>
+                <p class="ema__from"></p>
+              </div>
+            </div>
+          </li>
+        </template>
+      </section>
+
+      <!-- ============ GACHA KEBERUNTUNGAN ============ -->
+      <!-- Isi kapsul diatur di js/config.js (gacha) atau lewat /admin. Tampil hanya jika JavaScript aktif. -->
+      <section class="gacha" id="gacha" aria-labelledby="gacha-title" hidden>
+        <header class="section-head sr">
+          <p class="label"><span>Gacha Keberuntungan</span><span lang="ja">ガチャ</span></p>
+          <h2 class="section-title" id="gacha-title">Satu putaran, satu kejutan</h2>
+          <p class="section-sub">
+            Tim menyiapkan mesin kapsul kecil untukmu. Putar sekali saja, lalu lihat kejutan
+            apa yang keluar dari kapsulnya. Semoga beruntung!
+          </p>
+        </header>
+
+        <div class="gacha__stage">
+          <div class="machine" id="gacha-machine" aria-hidden="true">
+            <svg class="machine__svg" viewBox="0 0 240 350" focusable="false">
+              <defs>
+                <clipPath id="dome-clip"><circle cx="120" cy="112" r="88"/></clipPath>
+                <clipPath id="chute-clip"><rect x="-32" y="-15" width="64" height="30"/></clipPath>
+                <radialGradient id="dome-glass" cx=".36" cy=".3" r=".8">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset=".55" stop-color="#eef3f9" stop-opacity=".75"/>
+                  <stop offset="1" stop-color="#b9cbe3" stop-opacity=".85"/>
+                </radialGradient>
+                <g id="cap">
+                  <circle r="12.5" fill="#fbf8f1" stroke="#1e3456" stroke-width="2"/>
+                  <path d="M-12.5 0a12.5 12.5 0 0 1 25 0z" fill="currentColor" stroke="#1e3456" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M-7.5-5.5a8.5 8.5 0 0 1 5-4.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </defs>
+
+              <ellipse cx="120" cy="341" rx="96" ry="6" fill="#1f1b17" fill-opacity=".14"/>
+              <rect x="52" y="324" width="24" height="16" rx="4" fill="#1e3456"/>
+              <rect x="164" y="324" width="24" height="16" rx="4" fill="#1e3456"/>
+
+              <!-- badan mesin -->
+              <rect x="38" y="202" width="164" height="130" rx="16" fill="#c0242e" stroke="#1e3456" stroke-width="3"/>
+              <rect x="46" y="210" width="148" height="114" rx="11" fill="none" stroke="#e2c67e" stroke-width="1.5" stroke-opacity=".75"/>
+
+              <!-- kubah kaca berisi kapsul -->
+              <circle cx="120" cy="112" r="92" fill="url(#dome-glass)"/>
+              <g clip-path="url(#dome-clip)">
+                <g class="machine__capsules">
+                  <use href="#cap" transform="translate(82 182) rotate(-20)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(108 183) rotate(15)" color="#3a5785"/>
+                  <use href="#cap" transform="translate(134 181) rotate(40)" color="#e9a3b4"/>
+                  <use href="#cap" transform="translate(158 182) rotate(-35)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(68 160) rotate(10)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(94 159) rotate(70)" color="#e9a3b4"/>
+                  <use href="#cap" transform="translate(120 160) rotate(-50)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(146 161) rotate(25)" color="#3a5785"/>
+                  <use href="#cap" transform="translate(172 159) rotate(-10)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(55 138) rotate(55)" color="#3a5785"/>
+                  <use href="#cap" transform="translate(81 137) rotate(-25)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(107 139) rotate(35)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(133 137) rotate(-60)" color="#e9a3b4"/>
+                  <use href="#cap" transform="translate(159 138) rotate(5)" color="#3a5785"/>
+                  <use href="#cap" transform="translate(185 139) rotate(45)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(68 116) rotate(-15)" color="#e9a3b4"/>
+                  <use href="#cap" transform="translate(94 115) rotate(30)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(120 117) rotate(-40)" color="#3a5785"/>
+                  <use href="#cap" transform="translate(146 115) rotate(60)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(172 116) rotate(20)" color="#e9a3b4"/>
+                  <use href="#cap" transform="translate(107 94) rotate(-30)" color="#c0242e"/>
+                  <use href="#cap" transform="translate(133 93) rotate(50)" color="#b8892e"/>
+                  <use href="#cap" transform="translate(159 95) rotate(-5)" color="#3a5785"/>
+                </g>
+              </g>
+              <path d="M49 86A76 76 0 0 1 88 43" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".75"/>
+              <circle cx="101" cy="38" r="3" fill="#fff" fill-opacity=".8"/>
+              <circle cx="120" cy="112" r="92" fill="none" stroke="#1e3456" stroke-width="4"/>
+              <rect x="92" y="12" width="56" height="16" rx="6" fill="#c0242e" stroke="#1e3456" stroke-width="3"/>
+              <rect x="42" y="190" width="156" height="18" rx="6" fill="#b8892e" stroke="#1e3456" stroke-width="3"/>
+
+              <!-- papan nama, hiasan, gagang -->
+              <rect x="78" y="218" width="84" height="24" rx="5" fill="#fbf8f1" stroke="#b8892e" stroke-width="2"/>
+              <text class="machine__plate" x="120" y="235.5" text-anchor="middle" lang="ja">ガチャ</text>
+              <circle cx="64" cy="270" r="13" fill="#b8892e" stroke="#7f5c1c" stroke-width="1.5"/>
+              <text class="machine__fuku" x="64" y="275" text-anchor="middle" lang="ja">福</text>
+              <rect x="168" y="254" width="16" height="32" rx="5" fill="#fbf8f1" stroke="#b8892e" stroke-width="2"/>
+              <rect x="174.5" y="260" width="3" height="20" rx="1.5" fill="#1f1b17"/>
+              <g transform="translate(120 270)">
+                <g class="machine__knob-turn">
+                  <circle r="23" fill="#fbf8f1" stroke="#1e3456" stroke-width="3"/>
+                  <rect x="-5.5" y="-19" width="11" height="38" rx="5.5" fill="#b8892e" stroke="#7f5c1c" stroke-width="1.5"/>
+                  <circle r="3.5" fill="#7f5c1c"/>
+                </g>
+              </g>
+
+              <!-- lubang keluar kapsul -->
+              <rect x="88" y="298" width="64" height="28" rx="9" fill="#1f1b17"/>
+              <g class="machine__drop" transform="translate(120 313)">
+                <g class="machine__drop-move">
+                  <path class="machine__drop-bottom" d="M-12.5 0a12.5 12.5 0 0 0 25 0z" fill="#fbf8f1" stroke="#1e3456" stroke-width="2" stroke-linejoin="round"/>
+                  <path class="machine__drop-top" d="M-12.5 0a12.5 12.5 0 0 1 25 0z" stroke="#1e3456" stroke-width="2" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <path d="M86 318h68v4a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8z" fill="#9c1a23" stroke="#1e3456" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="gacha__panel">
+            <h3 class="gacha__pool-title">Isi mesin</h3>
+            <p class="gacha__pool-total" id="gacha-total"></p>
+            <ul class="gacha__pool" id="gacha-pool"></ul>
+            <button class="gacha__spin" id="gacha-spin" type="button" aria-describedby="gacha-note">
+              <span class="gacha__spin-label">Putar gacha</span>
+              <span class="gacha__spin-jp" lang="ja" aria-hidden="true">回す</span>
+            </button>
+            <p class="gacha__note" id="gacha-note">Kesempatan: 1 kali per perangkat.</p>
+          </div>
+        </div>
+
+        <div class="gacha__result" id="gacha-result" hidden></div>
+        <p class="sr-only" id="gacha-announce" role="status"></p>
+      </section>
+
+      <!-- ============ PENUTUP ============ -->
+      <section class="closing" id="penutup" aria-labelledby="penutup-title">
+        <div class="closing__inner sr">
+          <p class="closing__jp" lang="ja">お疲れ様でした</p>
+          <h2 class="closing__title" id="penutup-title">Terima kasih atas kerja kerasmu.</h2>
+          <p class="closing__text">Kami bangga bisa berjalan bersamamu. Sampai jumpa di puncak berikutnya!</p>
+          <p class="closing__text-jp" lang="ja">これからもよろしくお願いします。</p>
+          <div class="closing__actions">
+            <button class="btn btn--light" type="button" id="celebrate">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5C8.1 9.9 10.4 7.6 11 3Z"/><path d="M19 15.5c.25 1.9 1.1 2.75 3 3-1.9.25-2.75 1.1-3 3-.25-1.9-1.1-2.75-3-3 1.9-.25 2.75-1.1 3-3Z"/></svg>
+              <span>Rayakan lagi</span>
+            </button>
+            <button class="btn btn--outline" type="button" id="share">
+              <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+              <span>Bagikan</span>
+            </button>
+          </div>
+          <p class="closing__status" id="share-status" role="status"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <svg class="sea sea--footer" id="sea-footer" aria-hidden="true"></svg>
+      <p>Dibuat dengan sepenuh hati oleh <span data-bind="dari">Seluruh Tim</span> · <span lang="ja">心を込めて</span></p>
+    </footer>
+  </div>
+
+  <button class="motion-toggle" id="motion-toggle" type="button" hidden>
+    <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></svg>
+    <span class="motion-toggle__label">Jeda animasi</span>
+  </button>
+
+</body>
+</html>

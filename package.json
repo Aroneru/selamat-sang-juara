@@ -1,0 +1,12 @@
+{
+  "name": "selamat-falin",
+  "private": true,
+  "type": "module",
+  "description": "Halaman ucapan selamat + admin dashboard (Vercel Functions + Vercel Blob)",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="28" viewBox="0 0 56 28">
+  <!-- Motif ombak seigaiha (青海波), nada nila-di-atas-nila -->
+  <defs>
+    <g id="s" stroke="#2c4874" stroke-width="1.15">
+      <circle r="27.4" fill="#1e3456"/>
+      <circle r="20.5" fill="none"/>
+      <circle r="13.7" fill="none"/>
+      <circle r="6.8" fill="none"/>
+    </g>
+  </defs>
+  <use href="#s" x="0" y="0"/><use href="#s" x="56" y="0"/>
+  <use href="#s" x="28" y="14"/>
+  <use href="#s" x="0" y="28"/><use href="#s" x="56" y="28"/>
+  <use href="#s" x="28" y="42"/>
+</svg>

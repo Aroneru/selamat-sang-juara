@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Admin · Selamat, Sang Juara!</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/gacha.js" defer></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+
+  <p class="boot" id="boot">Memuat dashboard…</p>
+  <noscript><p class="boot">Dashboard ini membutuhkan JavaScript.</p></noscript>
+
+  <!-- ============ Masuk ============ -->
+  <main class="login" id="login-view" hidden>
+    <form class="login__card" id="login-form" novalidate>
+      <span class="seal" lang="ja" aria-hidden="true">祝</span>
+      <h1 class="login__title">Admin halaman ucapan</h1>
+      <p class="login__lead">Masukkan kata sandi untuk mengubah isi halaman.</p>
+      <label class="label" for="password">Kata sandi</label>
+      <div class="password">
+        <input id="password" name="password" type="password" autocomplete="current-password" spellcheck="false" required>
+        <button class="password__toggle" id="password-toggle" type="button" aria-controls="password">Lihat</button>
+      </div>
+      <p class="login__error" id="login-error" role="alert"></p>
+      <button class="btn btn--primary btn--block" id="login-submit" type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <!-- ============ Dashboard ============ -->
+  <div class="app" id="app-view" hidden>
+    <header class="topbar">
+      <p class="topbar__brand">
+        <span class="seal seal--sm" lang="ja" aria-hidden="true">祝</span>
+        <span>Admin</span>
+      </p>
+      <nav class="topbar__actions" aria-label="Akun">
+        <a class="btn btn--ghost" id="view-page" href="/" target="_blank" rel="noopener">Lihat halaman <span aria-hidden="true">↗</span></a>
+        <button class="btn btn--ghost" id="logout" type="button">Keluar</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="intro">
+        <h1 class="intro__title" id="app-heading" tabindex="-1">Isi halaman ucapan</h1>
+        <p class="intro__note" id="source-note"></p>
+      </div>
+
+      <form class="form" id="config-form" novalidate>
+
+        <section class="card" aria-labelledby="s-penerima">
+          <h2 class="card__title" id="s-penerima">Penerima</h2>
+          <div class="grid">
+            <div class="field field--wide">
+              <label class="label" for="f-nama">Nama penerima <span class="tag">wajib</span></label>
+              <input id="f-nama" name="nama" maxlength="80" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label class="label" for="f-poin">Total poin <span class="tag">wajib</span></label>
+              <input id="f-poin" name="poin" inputmode="numeric" maxlength="9" autocomplete="off" required aria-describedby="poin-hint">
+              <p class="hint" id="poin-hint">Angka saja, tanpa titik atau koma.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="f-gelar">Gelar / penghargaan</label>
+              <input id="f-gelar" name="gelar" maxlength="80" autocomplete="off">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s-detail">
+          <h2 class="card__title" id="s-detail">Detail</h2>
+          <div class="grid">
+            <div class="field">
+              <label class="label" for="f-labelAtas">Label pojok kiri atas</label>
+              <input id="f-labelAtas" name="labelAtas" maxlength="60" autocomplete="off" aria-describedby="labelAtas-hint">
+              <p class="hint" id="labelAtas-hint">Misalnya nama tim atau divisi.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="f-periode">Periode</label>
+              <input id="f-periode" name="periode" maxlength="60" autocomplete="off" aria-describedby="periode-hint">
+              <p class="hint" id="periode-hint">Tampil di pojok kanan atas dan di piagam.</p>
+            </div>
+            <div class="field field--wide">
+              <label class="label" for="f-dari">Penanda tangan piagam</label>
+              <input id="f-dari" name="dari" maxlength="80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="f-kota">Kota <span class="tag tag--soft">opsional</span></label>
+              <input id="f-kota" name="kota" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="label" for="f-tanggal">Tanggal</label>
+              <div class="inline">
+                <input id="f-tanggal" name="tanggal" maxlength="60" autocomplete="off">
+                <button class="btn btn--ghost btn--small" id="today" type="button">Hari ini</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s-pesan">
+          <h2 class="card__title" id="s-pesan">Pesan di piagam</h2>
+          <div class="field">
+            <label class="label" for="f-pesan">Pesan</label>
+            <textarea id="f-pesan" name="pesan" rows="5" maxlength="1200" aria-describedby="pesan-hint"></textarea>
+            <p class="hint hint--row" id="pesan-hint"><span>Tekan Enter untuk pindah baris.</span><span id="pesan-count">0/1200</span></p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s-foto">
+          <h2 class="card__title" id="s-foto">Foto <span class="tag tag--soft">opsional</span></h2>
+          <div class="photo">
+            <div class="photo__frame">
+              <img class="photo__img" id="photo-preview" alt="Pratinjau foto penerima" width="112" height="112" hidden>
+              <span class="photo__empty" id="photo-empty" aria-hidden="true">写真</span>
+            </div>
+            <div class="photo__body">
+              <p class="hint">Tampil bulat di piagam. Foto otomatis diperkecil sebelum diunggah.</p>
+              <div class="photo__actions">
+                <button class="btn btn--ghost" id="photo-pick" type="button">Pilih foto</button>
+                <button class="btn btn--ghost btn--danger" id="photo-remove" type="button" hidden>Hapus foto</button>
+              </div>
+              <input class="visually-hidden" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
+              <p class="photo__msg" id="photo-msg" role="status"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="s-harapan">
+          <div class="card__head">
+            <h2 class="card__title" id="s-harapan">Harapan di papan ema</h2>
+            <span class="card__count" id="wish-count"></span>
+          </div>
+          <p class="hint">Teks wajib diisi. Bahasa Jepang, romaji, dan nama pengirim boleh dikosongkan.</p>
+          <ol class="wishes" id="wish-list"></ol>
+          <p class="wishes__empty" id="wish-empty" hidden>Belum ada harapan. Bagian papan ema akan disembunyikan.</p>
+          <button class="btn btn--ghost" id="wish-add" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah harapan
+          </button>
+        </section>
+
+        <section class="card" aria-labelledby="s-gacha">
+          <div class="card__head">
+            <h2 class="card__title" id="s-gacha">Gacha keberuntungan</h2>
+            <span class="card__count" id="cap-count"></span>
+          </div>
+          <p class="hint">Setiap kapsul punya peluang yang sama, dan setiap perangkat hanya bisa memutar sekali. Karya seni digambar otomatis dan bisa diunduh penerima.</p>
+          <ol class="caps" id="cap-list"></ol>
+          <p class="wishes__empty" id="cap-empty" hidden>Belum ada kapsul. Bagian gacha tidak akan tampil di halaman.</p>
+          <p class="caps__odds" id="cap-odds"></p>
+          <button class="btn btn--ghost" id="cap-add" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah kapsul
+          </button>
+          <div class="caps__device">
+            <p class="hint">Setelah isi kapsul diubah dan disimpan, semua orang bisa memutar lagi. Untuk mencoba ulang hanya di perangkat ini, pakai tombol berikut.</p>
+            <button class="btn btn--ghost btn--small" id="cap-reset-local" type="button">Reset gacha di perangkat ini</button>
+            <p class="photo__msg" id="cap-msg" role="status"></p>
+          </div>
+        </section>
+
+        <section class="card card--danger" aria-labelledby="s-reset">
+          <h2 class="card__title" id="s-reset">Kembalikan isi bawaan</h2>
+          <p class="hint">Menghapus isi yang disimpan dari dashboard (termasuk foto). Halaman kembali memakai isi file <code>js/config.js</code>.</p>
+          <button class="btn btn--ghost btn--danger" id="reset" type="button">Kembalikan ke isi bawaan</button>
+        </section>
+      </form>
+    </main>
+
+    <div class="savebar">
+      <div class="savebar__inner">
+        <p class="savebar__status" id="save-status" role="status"></p>
+        <a class="savebar__link" id="status-link" href="/" target="_blank" rel="noopener" hidden>Lihat hasilnya <span aria-hidden="true">↗</span></a>
+        <div class="savebar__actions">
+          <button class="btn btn--ghost" id="revert" type="button" disabled>Batalkan</button>
+          <button class="btn btn--primary" id="save" type="button" disabled>Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template id="wish-template">
+    <li class="wish">
+      <div class="wish__head">
+        <h3 class="wish__title">Harapan <span class="wish__num"></span></h3>
+        <div class="wish__tools">
+          <button class="icon-btn" type="button" data-act="up">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-act="down">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--danger" type="button" data-act="remove">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" data-for="teks">Teks harapan <span class="tag">wajib</span></label>
+        <textarea data-key="teks" rows="2" maxlength="280"></textarea>
+      </div>
+      <div class="grid grid--3">
+        <div class="field">
+          <label class="label" data-for="jp">Bahasa Jepang</label>
+          <input data-key="jp" lang="ja" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" data-for="romaji">Romaji</label>
+          <input data-key="romaji" maxlength="60" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="label" data-for="dari">Dari</label>
+          <input data-key="dari" maxlength="60" autocomplete="off">
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <template id="cap-template">
+    <li class="cap">
+      <div class="wish__head">
+        <h3 class="wish__title cap__title"><span class="cap__dot" aria-hidden="true"></span>Kapsul <span class="cap__num"></span></h3>
+        <button class="icon-btn icon-btn--danger" type="button" data-act="remove">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="label" data-for="jenis">Jenis</label>
+          <select data-key="jenis">
+            <option value="hadiah">Hadiah</option>
+            <option value="zonk">Zonk</option>
+            <optgroup label="Karya seni (bisa diunduh)">
+              <option value="fuji">Lukisan Fuji Senja</option>
+              <option value="omikuji">Omikuji 大吉</option>
+              <option value="daruma">Daruma</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" data-for="label">Nama di kapsul</label>
+          <input data-key="label" maxlength="40" autocomplete="off" placeholder="mis. Rp5.000">
+        </div>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

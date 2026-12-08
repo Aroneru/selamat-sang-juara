@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+    <g id="s" stroke="#1e3456" stroke-width="2.4">
+      <circle r="11" fill="#f5efe3"/>
+      <circle r="5.5" fill="none"/>
+    </g>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#f5efe3"/>
+    <circle cx="32" cy="30" r="17" fill="#c0242e"/>
+    <use href="#s" x="0" y="50"/><use href="#s" x="22" y="50"/><use href="#s" x="44" y="50"/><use href="#s" x="66" y="50"/>
+    <use href="#s" x="11" y="55.5"/><use href="#s" x="33" y="55.5"/><use href="#s" x="55" y="55.5"/>
+    <use href="#s" x="0" y="61"/><use href="#s" x="22" y="61"/><use href="#s" x="44" y="61"/><use href="#s" x="66" y="61"/>
+  </g>
+</svg>

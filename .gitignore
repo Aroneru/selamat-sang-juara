@@ -1,0 +1,8 @@
+# Rahasia dan berkas lokal: jangan pernah di-commit
+.env*
+.vercel
+node_modules
+
+# Berkas sistem
+.DS_Store
+Thumbs.db

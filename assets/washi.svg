@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360">
+  <!-- Tekstur kertas washi: bintik halus + serat tipis -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .24  0 0 0 .34 -.12"/>
+  </filter>
+  <filter id="fiber" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .16" numOctaves="2" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .35  0 0 0 .9 -.56"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+  <rect width="100%" height="100%" filter="url(#fiber)"/>
+</svg>
